@@ -1,0 +1,127 @@
+/* ===== Palette verte ===== */
+:root {
+    --vert-fonce: #1b5e20;
+    --vert: #2e7d32;
+    --vert-clair: #a5d6a7;
+    --vert-pale: #e8f5e9;
+
+    /* On remplace la couleur "primary" de Bootswatch par du vert */
+    --bs-primary: #2e7d32;
+    --bs-primary-rgb: 46, 125, 50;
+    --bs-link-color: #2e7d32;
+    --bs-link-color-rgb: 46, 125, 50;
+    --bs-link-hover-color: #1b5e20;
+    --bs-link-hover-color-rgb: 27, 94, 32;
+}
+
+/* ===== Page ===== */
+body {
+    background-color: var(--vert-pale);
+    color: #1f2d1f;
+}
+
+h1, h2, h3 {
+    color: var(--vert-fonce);
+}
+
+h2 {
+    border-bottom: 2px solid var(--vert-clair);
+    padding-bottom: 0.3rem;
+    margin-top: 1.5rem;
+}
+
+/* ===== Menu ===== */
+.navbar.bg-primary {
+    background-color: var(--vert) !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.navbar .nav-link {
+    transition: background-color 0.2s;
+    border-radius: 0.375rem;
+}
+
+.navbar .nav-link:hover {
+    background-color: var(--vert-fonce);
+}
+
+/* ===== Boutons ===== */
+.btn-primary {
+    --bs-btn-bg: var(--vert);
+    --bs-btn-border-color: var(--vert);
+    --bs-btn-hover-bg: var(--vert-fonce);
+    --bs-btn-hover-border-color: var(--vert-fonce);
+    --bs-btn-active-bg: var(--vert-fonce);
+    --bs-btn-active-border-color: var(--vert-fonce);
+    --bs-btn-disabled-bg: var(--vert);
+    --bs-btn-disabled-border-color: var(--vert);
+}
+
+/* ===== Cartes (accueil et "Pour en savoir plus") ===== */
+.card {
+    border: 1px solid var(--vert-clair);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(46, 125, 50, 0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(46, 125, 50, 0.3);
+}
+
+.card-header {
+    background-color: var(--vert);
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* ===== Bandeau d'accueil ===== */
+.bg-light {
+    background-color: #ffffff !important;
+    border-left: 8px solid var(--vert);
+}
+
+/* ===== E-Portfolio (accordéon) ===== */
+.accordion {
+    --bs-accordion-btn-bg: #ffffff;
+    --bs-accordion-active-bg: var(--vert-clair);
+    --bs-accordion-active-color: var(--vert-fonce);
+    --bs-accordion-border-color: var(--vert-clair);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(46, 125, 50, 0.25);
+}
+
+/* ===== Formulaire ===== */
+.form-control:focus {
+    border-color: var(--vert);
+    box-shadow: 0 0 0 0.25rem rgba(46, 125, 50, 0.25);
+}
+
+/* ===== Pied de page ===== */
+footer.bg-dark {
+    background-color: var(--vert-fonce) !important;
+    border-top: 4px solid var(--vert-clair);
+}
+.sae-vignette {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--vert), var(--vert-fonce));
+    color: #ffffff;
+    font-size: 2.8rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.sae-vignette:hover {
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--vert-fonce), var(--vert));
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang='fr'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device_width, initial-scale=1">
+    <meta name="author" content="VILLENEUVE NOA">
+    <meta name="description" content="Site personel de VILLENEUVE NOA - BUT1 Réseaux et télécommunications - E-Portfolio.">
+
+     <title>{% block title %}VILLENEUVE NOA - E-Portfolio{% endblock %}</title>
+    
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/flatly/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+
+    {% block stylesheets %}{% endblock %}
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+        <div class="container">
+            <a class="navbar-brand" href="{{ path('app_home') }}">VILLENEUVE Noa</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                    aria-controls="menuPrincipal" aria-expanded="false" aria-label="Ouvrir le menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="{{ path('app_home') }}">Accueil / Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ path('app_savoir_plus') }}">Pour en savoir plus</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ path('app_cv') }}">CV</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ path('app_portfolio') }}">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ path('app_inscription') }}">Télécharger mon CV</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4 flex-grow-1">
+        {% block body %}{% endblock %}
+    </main>
+
+    <footer class="bg-dark text-light py-4 mt-auto">
+        <div class="container text-center small">
+            <p class="mb-1">
+                &copy; {{ "now"|date("Y") }} VILLENEUVE NOA - Tous droits réservés.
+            </p>
+            <p class="mb-1">
+                Site réalisé dans le cadre de la SAE1.04 - BUT1 R&amp;T - IUT Jean Monnet, Roanne - Groupe TP B2.
+            </p>
+            <p class="mb-1">
+                Toute reproduction, copie ou diffusion, totale ou partielle, du contenu de ce site
+                (textes, mise en page, code, photos personnelles) sans l'autorisation écrite de VILLENEUVE Noa 
+                est interdite (Code de la propriété intellectuelle, art. L122-4).
+            </p>
+            <p class="mb-1">
+                Images libres de droits : <a class="link-light" href="https://pixabay.com/fr/" target="_blank" rel="noopener">Pixabay</a>.
+            </p>
+            <p class="mb-0">
+                Contact : <a class="link-light" href="mailto:villeneuvenoa2008@gmail.com">villeneuvenoa2008@gmail.com</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    {% block javascripts %}{% endblock %}
+</body>
+</html>

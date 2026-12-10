@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Pour en savoir plus - VILLENEUVE NOA{% endblock %}
+
+{% block body %}
+<h1 class="mb-4">Pour en savoir plus</h1>
+<p>Voici mes loisirs dans la vie :</p>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <img src="{{ asset('images/foot.jpg') }}" class="card-img-top" alt="Match de foot">
+            <div class="card-body">
+                <h5 class="card-title">Le foot</h5>
+                <p class="card-text">Depuis que j'ai 5 ans, je pratique le football.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <img src="{{ asset('images/tennis.webp') }}" class="card-img-top" alt="Partie de tennis">
+            <div class="card-body">
+                <h5 class="card-title">Le tennis</h5>
+                <p class="card-text">( courte description )</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <a href="{{ path('app_sae103') }}" class="sae-vignette">SAE1.03</a>
+            <div class="card-body">
+                <h5 class="card-title">
+                    <a href="{{ path('app_sae103') }}" class="stretched-link">Mon projet : la SAE1.03</a>
+                </h5>
+                <p class="card-text">Pour ce rapport, on a réaliser une audit wifi, un devis d'une salle et une recette cuivre de cette même salle. Cliquez pour lire mon rapport.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

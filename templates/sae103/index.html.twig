@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}SAE1.03 - VILLENEUVE NOA{% endblock %}
+
+{% block body %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ path('app_savoir_plus') }}">Pour en savoir plus</a></li>
+        <li class="breadcrumb-item active" aria-current="page">SAE1.03</li>
+    </ol>
+</nav>
+
+<h1 class="mb-3">SAE1.03 : mon rapport</h1>
+<p>( Résumé en 2 ou 3 phrases : le contexte, ce que j'ai réalisé, ce que j'en ai retenu. )</p>
+
+<div class="mb-3">
+    <a href="{{ asset('documents/rapport-sae103.pdf') }}" class="btn btn-primary"
+       target="_blank" rel="noopener">Ouvrir dans un nouvel onglet</a>
+    <a href="{{ asset('documents/rapport-sae103.pdf') }}" class="btn btn-outline-secondary"
+       download="Rapport-SAE1.03-Villeneuve-Noa.pdf">Télécharger le rapport (PDF)</a>
+    <a href="{{ path('app_savoir_plus') }}" class="btn btn-outline-secondary">Retour</a>
+</div>
+
+<iframe src="{{ asset('documents/rapport-sae103.pdf') }}" title="Rapport de la SAE1.03"
+        style="width: 100%; height: 850px; border: 1px solid #a5d6a7;"></iframe>
+{% endblock %}

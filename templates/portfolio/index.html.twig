@@ -1,0 +1,193 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}E-Portfolio - VILLENEUVE NOA{% endblock %}
+
+{% set etapes = {
+    experience: "① Expérience : situation d'apprentissage",
+    sentiments: "② Sentiments : ressenti",
+    evaluation: "③ Évaluation : au regard de l'AC",
+    analyse: "④ Analyse : pourquoi, savoirs mobilisés",
+    conclusion: "⑤ Conclusion : ce que j'ai appris",
+    plan: "⑥ Plan de progression"
+} %}
+
+{% set acs = [
+    {
+        id: "ac1103",
+        code: "AC11.03",
+        competence: "RT1 – Administrer les réseaux et l'Internet",
+        titre: "Configurer les fonctions de base du réseau local",
+        ressource: "R1.03 Réseaux locaux et équipements actifs – TP2 VLAN",
+        preuve: {
+            type: "Extrait de fichier de configuration, capture d'écran annotée",
+            titre: "( ex : Configuration des VLAN 10 et 20 sur le switch )",
+            date: "( jj/mm/aaaa )",
+            contexte: "( ex : TP2 VLAN, séance du ... )",
+            description: "( En quoi cet extrait démontre la maîtrise de l'AC : ce que montre la capture, les commandes utilisées, le résultat obtenu )",
+            image: "",
+            lien: ""
+        },
+        gibbs: {
+            experience: "( Décris objectivement le travail : ce qui était demandé, ce que tu as configuré, avec quel matériel ou logiciel )",
+            sentiments: "( Ton ressenti avant et pendant : confiance, difficulté perçue, moments de blocage )",
+            evaluation: "( Ce qui a bien marché ou moins bien marché, par rapport aux attendus de l'AC )",
+            analyse: "( Pourquoi ? Quelles notions, commandes, méthodes as-tu mobilisées ? Quel écart avec le niveau attendu ? )",
+            conclusion: "( Ce que tu retiens, ce que tu ferais autrement, ce qui est transférable à d'autres situations )",
+            plan: "( Actions concrètes pour progresser : exercices, ressources, délais )"
+        },
+        niveau: 3
+    },
+    {
+        id: "ac1104",
+        code: "AC11.04",
+        competence: "RT1 – Administrer les réseaux et l'Internet",
+        titre: "Maîtriser les rôles et les principes fondamentaux des systèmes d'exploitation afin d'interagir avec ceux-ci pour la configuration et l'administration",
+        ressource: "R1.01c Systèmes – TD1 NFS/NIS, TP1 Samba, GameShell",
+        preuve: {
+            type: "Capture d'écran annotée, extrait de fichier de configuration",
+            titre: "( ex : Partage NFS entre serveur-nfs et client-nfs )",
+            date: "( jj/mm/aaaa )",
+            contexte: "( ex : TD1 NFS/NIS sur deux machines virtuelles Ubuntu )",
+            description: "( En quoi cet extrait démontre la maîtrise de l'AC )",
+            image: "",
+            lien: ""
+        },
+        gibbs: {
+            experience: "( ... )",
+            sentiments: "( ... )",
+            evaluation: "( ... )",
+            analyse: "( ... )",
+            conclusion: "( ... )",
+            plan: "( ... )"
+        },
+        niveau: 3
+    },
+    {
+        id: "ac1304",
+        code: "AC13.04",
+        competence: "RT3 – Créer des outils et des applications informatiques pour les R&T",
+        titre: "Connaître l'architecture et les technologies d'un site Web",
+        ressource: "SAE1.04 Se présenter sur internet – Symfony, Bootstrap, GitHub",
+        preuve: {
+            type: "Maquette / prototype, extrait de code commenté",
+            titre: "( ex : Structure du projet Symfony et template base.html.twig )",
+            date: "( jj/mm/aaaa )",
+            contexte: "( ex : SAE1.04, création de mon site personnel )",
+            description: "( En quoi cet extrait démontre la maîtrise de l'AC : contrôleur, route, template Twig, Bootstrap )",
+            image: "",
+            lien: "( lien vers ton dépôt GitHub )"
+        },
+        gibbs: {
+            experience: "( ... )",
+            sentiments: "( ... )",
+            evaluation: "( ... )",
+            analyse: "( ... )",
+            conclusion: "( ... )",
+            plan: "( ... )"
+        },
+        niveau: 3
+    }
+] %}
+
+{% block body %}
+<h1 class="mb-3">E-Portfolio de compétences</h1>
+<p>
+    Mon portfolio de formation BUT1 R&amp;T : pour chaque apprentissage critique (AC), une preuve ciblée,
+    une analyse réflexive selon le modèle de Gibbs et une auto-évaluation de 1 (débutant) à 4 (autonome).
+</p>
+
+{# ===== Tableau récapitulatif ===== #}
+<div class="table-responsive mb-4">
+    <table class="table table-bordered align-middle bg-white">
+        <thead class="table-success">
+            <tr>
+                <th>AC</th>
+                <th>Intitulé</th>
+                <th>Ressource / SAE</th>
+                <th style="width: 12rem;">Niveau</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for ac in acs %}
+            <tr>
+                <td><a href="#{{ ac.id }}" data-bs-toggle="collapse" data-bs-target="#{{ ac.id }}" class="fw-bold">{{ ac.code }}</a></td>
+                <td>{{ ac.titre }}</td>
+                <td>{{ ac.ressource }}</td>
+                <td>
+                    <div class="progress" role="progressbar" aria-label="Niveau {{ ac.code }}">
+                        <div class="progress-bar" style="width: {{ ac.niveau * 25 }}%">{{ ac.niveau }}/4</div>
+                    </div>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{# ===== Détail de chaque AC ===== #}
+<div class="accordion" id="portfolio">
+{% for ac in acs %}
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button {{ loop.first ? '' : 'collapsed' }}" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#{{ ac.id }}">
+                <span class="badge bg-primary me-2">{{ ac.code }}</span> {{ ac.titre }}
+            </button>
+        </h2>
+        <div id="{{ ac.id }}" class="accordion-collapse collapse {{ loop.first ? 'show' : '' }}" data-bs-parent="#portfolio">
+            <div class="accordion-body">
+
+                <p class="text-muted mb-1"><strong>Compétence :</strong> {{ ac.competence }}</p>
+                <p class="text-muted"><strong>Ressource / SAE :</strong> {{ ac.ressource }}</p>
+
+                <div class="row g-4">
+
+                    {# --- Colonne preuve --- #}
+                    <div class="col-lg-5">
+                        <div class="card h-100">
+                            <div class="card-header">Preuve</div>
+                            <div class="card-body">
+                                <p class="mb-1"><strong>Type :</strong> {{ ac.preuve.type }}</p>
+                                <p class="mb-1"><strong>Titre :</strong> {{ ac.preuve.titre }}</p>
+                                <p class="mb-1"><strong>Date :</strong> {{ ac.preuve.date }}</p>
+                                <p class="mb-1"><strong>Contexte :</strong> {{ ac.preuve.contexte }}</p>
+                                <p><strong>Pourquoi cette preuve :</strong> {{ ac.preuve.description }}</p>
+
+                                {% if ac.preuve.image %}
+                                    <img src="{{ asset('images/preuves/' ~ ac.preuve.image) }}"
+                                         class="img-fluid rounded border mb-2" alt="Preuve {{ ac.code }}">
+                                {% endif %}
+
+                                {% if ac.preuve.lien %}
+                                    <p class="mb-0"><strong>Lien :</strong> {{ ac.preuve.lien }}</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    {# --- Colonne analyse réflexive (Gibbs) --- #}
+                    <div class="col-lg-7">
+                        <div class="card h-100">
+                            <div class="card-header">Analyse réflexive (modèle de Gibbs)</div>
+                            <div class="card-body">
+                                {% for cle, titre in etapes %}
+                                    <h6 class="text-success mb-1">{{ titre }}</h6>
+                                    <p>{{ ac.gibbs[cle] }}</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <p class="mt-3 mb-1"><strong>Auto-évaluation :</strong> {{ ac.niveau }}/4</p>
+                <div class="progress" role="progressbar" aria-label="Auto-évaluation {{ ac.code }}">
+                    <div class="progress-bar" style="width: {{ ac.niveau * 25 }}%">{{ ac.niveau }}/4</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+{% endfor %}
+</div>
+{% endblock %}
