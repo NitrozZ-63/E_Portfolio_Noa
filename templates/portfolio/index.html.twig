@@ -2,6 +2,15 @@
 
 {% block title %}E-Portfolio - VILLENEUVE NOA{% endblock %}
 
+{# ============================================================
+   DONNÉES À REMPLIR : un bloc { ... } par AC.
+   preuve.description : le résumé de la preuve (2 ou 3 phrases).
+   preuve.image   : nom de la photo placée dans public/images/preuves/
+   preuve.fichier : nom du document placé dans public/preuves/
+   preuve.lien    : adresse complète d'un lien externe
+   Laisse "" si tu n'as rien à mettre.
+   Un clic sur le rectangle "Preuve" ouvre la page de la preuve (photo + résumé).
+   ============================================================ #}
 {% set etapes = {
     experience: "① Expérience : situation d'apprentissage",
     sentiments: "② Sentiments : ressenti",
@@ -17,48 +26,50 @@
         code: "AC11.03",
         competence: "RT1 – Administrer les réseaux et l'Internet",
         titre: "Configurer les fonctions de base du réseau local",
-        ressource: "R1.03 Réseaux locaux et équipements actifs – TP2 VLAN",
+        ressource: "R1.03 Réseaux locaux et équipements actifs – TP VLAN (Packet Tracer)",
         preuve: {
             type: "Extrait de fichier de configuration, capture d'écran annotée",
-            titre: "( ex : Configuration des VLAN 10 et 20 sur le switch )",
+            titre: "( ex : Configuration des VLAN 10, 20, 30, 99 et 150 sur S1, S2 et S3 )",
             date: "( jj/mm/aaaa )",
-            contexte: "( ex : TP2 VLAN, séance du ... )",
-            description: "( En quoi cet extrait démontre la maîtrise de l'AC : ce que montre la capture, les commandes utilisées, le résultat obtenu )",
+            contexte: "( ex : TP R1.03, activité Packet Tracer Configuration VLAN )",
+            description: "( ex : cet extrait montre les VLAN créés, les ports affectés et le trunk, et prouve que je sais configurer les fonctions de base d'un commutateur )",
             image: "",
+            fichier: "",
             lien: ""
         },
         gibbs: {
-            experience: "( Décris objectivement le travail : ce qui était demandé, ce que tu as configuré, avec quel matériel ou logiciel )",
-            sentiments: "( Ton ressenti avant et pendant : confiance, difficulté perçue, moments de blocage )",
-            evaluation: "( Ce qui a bien marché ou moins bien marché, par rapport aux attendus de l'AC )",
-            analyse: "( Pourquoi ? Quelles notions, commandes, méthodes as-tu mobilisées ? Quel écart avec le niveau attendu ? )",
-            conclusion: "( Ce que tu retiens, ce que tu ferais autrement, ce qui est transférable à d'autres situations )",
-            plan: "( Actions concrètes pour progresser : exercices, ressources, délais )"
+            experience: "Dans le cadre de la ressource R1.03, j'ai configuré un réseau local commuté dans Packet Tracer avec trois commutateurs (S1, S2, S3) et six postes (PC1 à PC6). Il fallait créer les VLAN 10, 20, 30, 99 et 150, affecter les ports aux bons VLAN, configurer les liens trunk entre les commutateurs et vérifier que seuls les postes d'un même VLAN communiquaient entre eux.",
+            sentiments: "Au début, j'étais un peu perdu face au nombre de commandes et à la différence entre un port d'accès et un port trunk. Quand le premier ping entre deux postes du même VLAN a fonctionné, ma confiance a augmenté. Je me suis senti frustré lorsqu'une erreur de VLAN natif a bloqué la communication, car je ne trouvais pas l'origine du problème.",
+            evaluation: "Ce qui a bien fonctionné : la création des VLAN, l'affectation des ports et l'isolation entre VLAN, vérifiée par des tests de ping. Ce qui a moins bien marché : la configuration du trunk et du VLAN natif, que j'ai dû corriger plusieurs fois. Je réponds donc aux attendus de base de l'AC, mais pas encore avec toute l'aisance d'un niveau autonome.",
+            analyse: "J'ai mobilisé les notions de VLAN, de ports d'accès et de trunk, de VLAN natif et les commandes de vérification (show vlan brief, show interfaces trunk). Mes erreurs venaient d'une lecture trop rapide de l'énoncé et de commandes saisies sans vérifier l'état du port. L'écart avec le niveau attendu se situe dans la méthode de diagnostic : je dois vérifier couche par couche avant de modifier la configuration.",
+            conclusion: "Je retiens qu'un VLAN sépare logiquement un réseau, que le trunk doit être cohérent des deux côtés et qu'il faut toujours vérifier avec les commandes show avant de conclure. Cette méthode est transférable à tout dépannage réseau. La prochaine fois, je ferai d'abord un schéma avec les VLAN et les ports avant de taper les commandes.",
+            plan: "Refaire le TP seul sans le support, puis ajouter un routage inter-VLAN (router-on-a-stick) dans Packet Tracer. Revoir mes erreurs de trunk avant le prochain contrôle, avec ( une échéance, ex : d'ici fin janvier )."
         },
         niveau: 3
     },
     {
-        id: "ac1104",
-        code: "AC11.04",
-        competence: "RT1 – Administrer les réseaux et l'Internet",
-        titre: "Maîtriser les rôles et les principes fondamentaux des systèmes d'exploitation afin d'interagir avec ceux-ci pour la configuration et l'administration",
-        ressource: "R1.01c Systèmes – TD1 NFS/NIS, TP1 Samba, GameShell",
+        id: "ac1203",
+        code: "AC12.03",
+        competence: "RT2 – Connecter les entreprises et les usagers",
+        titre: "Déployer des supports de transmission",
+        ressource: "SAE1.03 – Recette cuivre, audit Wi-Fi et devis (salle G007)",
         preuve: {
-            type: "Capture d'écran annotée, extrait de fichier de configuration",
-            titre: "( ex : Partage NFS entre serveur-nfs et client-nfs )",
+            type: "Résultat de test, extrait ciblé d'un rapport de SAE",
+            titre: "( ex : Résultats de la recette du câblage cuivre de la salle G007 )",
             date: "( jj/mm/aaaa )",
-            contexte: "( ex : TD1 NFS/NIS sur deux machines virtuelles Ubuntu )",
-            description: "( En quoi cet extrait démontre la maîtrise de l'AC )",
+            contexte: "( ex : SAE1.03, travail en binôme )",
+            description: "( ex : cet extrait montre les mesures effectuées sur les liens cuivre et leur conformité, et prouve que je sais contrôler un support de transmission )",
             image: "",
+            fichier: "",
             lien: ""
         },
         gibbs: {
-            experience: "( ... )",
-            sentiments: "( ... )",
-            evaluation: "( ... )",
-            analyse: "( ... )",
-            conclusion: "( ... )",
-            plan: "( ... )"
+            experience: "Dans la SAE1.03, réalisée en binôme, nous avons étudié les supports de transmission d'une salle (G007) : une recette du câblage cuivre, un audit Wi-Fi et la rédaction d'un devis. Pour l'AC12.03, ma part principale a été de contrôler des liens cuivre avec ( l'appareil de test utilisé ), de relever les résultats et de les comparer aux critères de conformité.",
+            sentiments: "J'étais content de travailler sur du matériel réel plutôt que sur un simulateur, mais un peu stressé à l'idée de mal manipuler l'appareil ou d'interpréter de travers les résultats. La collaboration en binôme m'a rassuré. J'ai ressenti de la satisfaction en voyant nos mesures se retrouver dans le rapport final.",
+            evaluation: "Ce qui a bien marché : les mesures ont été faites de manière méthodique et les résultats consignés dans un tableau lisible. Ce qui a moins bien marché : au début, je n'identifiais pas toujours bien la cause d'un résultat non conforme ( ex : longueur, câble mal serti, connectique ). Je pense avoir atteint le niveau attendu pour un premier déploiement, avec un appui sur le binôme et les consignes.",
+            analyse: "J'ai mobilisé les notions de câblage cuivre (paires torsadées, connecteurs RJ45, catégories de câbles), les critères de conformité d'un lien et la lecture d'un rapport de test. Les points faibles étaient la mémorisation des seuils de conformité et la démarche d'analyse d'une anomalie. L'écart avec l'autonomie vient de là : je dois savoir expliquer pourquoi un lien échoue, pas seulement constater qu'il échoue.",
+            conclusion: "Je retiens qu'une recette doit être rigoureuse, reproductible et documentée, car elle sert de preuve de conformité auprès d'un client. J'ai aussi compris que la qualité du support physique conditionne celle de tout le réseau. La prochaine fois, je préparerai une grille de contrôle avant les mesures.",
+            plan: "Réviser les critères de conformité du cuivre et les principales causes d'échec d'un test. M'entraîner à interpréter un rapport de mesure complet. Si possible, refaire une recette seul pour vérifier mon autonomie, avant ( une échéance )."
         },
         niveau: 3
     },
@@ -67,127 +78,194 @@
         code: "AC13.04",
         competence: "RT3 – Créer des outils et des applications informatiques pour les R&T",
         titre: "Connaître l'architecture et les technologies d'un site Web",
-        ressource: "SAE1.04 Se présenter sur internet – Symfony, Bootstrap, GitHub",
+        ressource: "SAE1.04 Se présenter sur internet – Symfony, Twig, Bootstrap, GitHub",
         preuve: {
-            type: "Maquette / prototype, extrait de code commenté",
-            titre: "( ex : Structure du projet Symfony et template base.html.twig )",
+            type: "Extrait de code commenté, maquette / prototype",
+            titre: "( ex : Contrôleur, route et template Twig de la page CV )",
             date: "( jj/mm/aaaa )",
-            contexte: "( ex : SAE1.04, création de mon site personnel )",
-            description: "( En quoi cet extrait démontre la maîtrise de l'AC : contrôleur, route, template Twig, Bootstrap )",
+            contexte: "( ex : SAE1.04, création de mon site personnel avec Symfony )",
+            description: "( ex : cet extrait montre le lien entre une route, un contrôleur et un template Twig qui hérite de base.html.twig )",
             image: "",
-            lien: "( lien vers ton dépôt GitHub )"
+            fichier: "",
+            lien: ""
         },
         gibbs: {
-            experience: "( ... )",
-            sentiments: "( ... )",
-            evaluation: "( ... )",
-            analyse: "( ... )",
-            conclusion: "( ... )",
-            plan: "( ... )"
+            experience: "Dans la SAE1.04, j'ai créé mon site personnel avec le framework Symfony. J'ai conçu l'architecture des pages (accueil, loisirs, CV, E-portfolio, formulaire de téléchargement du CV), créé un contrôleur par page, écrit les templates Twig à partir d'un template de base commun, appliqué un style Bootstrap (Bootswatch) et hébergé le code sur GitHub.",
+            sentiments: "Au départ, je ne comprenais pas comment les contrôleurs, les routes et les templates s'articulaient, et les messages d'erreur m'ont fait douter. Résoudre les erreurs une par une, comme une route manquante ou un bloc Twig non fermé, m'a progressivement redonné confiance. J'ai été fier de voir le site fonctionner de bout en bout.",
+            evaluation: "Ce qui a bien fonctionné : l'architecture claire, le template de base partagé par toutes les pages, le menu qui génère ses liens à partir des noms de routes et le formulaire qui renvoie le CV. Ce qui a moins bien marché : j'ai perdu du temps sur des erreurs de syntaxe Twig et sur la gestion des chemins des images. Les attendus de l'AC sont atteints pour un site simple, sans base de données.",
+            analyse: "J'ai mobilisé l'architecture MVC de Symfony, le moteur de templates Twig (extends, block, include, path, asset), HTML/CSS avec Bootstrap, le serveur web de PHP et Git/GitHub. Mes erreurs venaient d'une lecture trop rapide des messages d'erreur : ils indiquent pourtant le fichier et la ligne. L'écart avec le niveau supérieur concerne la gestion de données et la sécurité, que je n'ai pas encore abordées.",
+            conclusion: "Je retiens qu'un site Web repose sur une séparation claire des rôles : le contrôleur reçoit la requête, le template affiche. Je retiens aussi qu'il faut lire les erreurs pour les comprendre plutôt que changer le code au hasard. Cette méthode de débogage sera utile pour tout langage ou tout outil.",
+            plan: "Ajouter une base de données et un formulaire avec validation pour approfondir Symfony. Apprendre les bases de la sécurité d'un site (protection CSRF, validation des entrées). Continuer à utiliser GitHub régulièrement pour sauvegarder et versionner mon travail."
         },
         niveau: 3
     }
 ] %}
 
 {% block body %}
-<h1 class="mb-3">E-Portfolio de compétences</h1>
-<p>
-    Mon portfolio de formation BUT1 R&amp;T : pour chaque apprentissage critique (AC), une preuve ciblée,
-    une analyse réflexive selon le modèle de Gibbs et une auto-évaluation de 1 (débutant) à 4 (autonome).
-</p>
 
-{# ===== Tableau récapitulatif ===== #}
-<div class="table-responsive mb-4">
-    <table class="table table-bordered align-middle bg-white">
-        <thead class="table-success">
-            <tr>
-                <th>AC</th>
-                <th>Intitulé</th>
-                <th>Ressource / SAE</th>
-                <th style="width: 12rem;">Niveau</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for ac in acs %}
-            <tr>
-                <td><a href="#{{ ac.id }}" data-bs-toggle="collapse" data-bs-target="#{{ ac.id }}" class="fw-bold">{{ ac.code }}</a></td>
-                <td>{{ ac.titre }}</td>
-                <td>{{ ac.ressource }}</td>
-                <td>
-                    <div class="progress" role="progressbar" aria-label="Niveau {{ ac.code }}">
-                        <div class="progress-bar" style="width: {{ ac.niveau * 25 }}%">{{ ac.niveau }}/4</div>
-                    </div>
-                </td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-</div>
+{% if preuve_id is defined %}
 
-{# ===== Détail de chaque AC ===== #}
-<div class="accordion" id="portfolio">
-{% for ac in acs %}
-    <div class="accordion-item">
-        <h2 class="accordion-header">
-            <button class="accordion-button {{ loop.first ? '' : 'collapsed' }}" type="button"
-                    data-bs-toggle="collapse" data-bs-target="#{{ ac.id }}">
-                <span class="badge bg-primary me-2">{{ ac.code }}</span> {{ ac.titre }}
-            </button>
-        </h2>
-        <div id="{{ ac.id }}" class="accordion-collapse collapse {{ loop.first ? 'show' : '' }}" data-bs-parent="#portfolio">
-            <div class="accordion-body">
+    {# ===================== PAGE D'UNE PREUVE ===================== #}
+    {% for ac in acs|filter(a => a.id == preuve_id) %}
 
-                <p class="text-muted mb-1"><strong>Compétence :</strong> {{ ac.competence }}</p>
-                <p class="text-muted"><strong>Ressource / SAE :</strong> {{ ac.ressource }}</p>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ path('app_portfolio') }}">E-Portfolio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Preuve {{ ac.code }}</li>
+            </ol>
+        </nav>
 
-                <div class="row g-4">
+        <h1 class="mb-1">Preuve – {{ ac.code }}</h1>
+        <p class="lead">{{ ac.titre }}</p>
+        <p class="text-muted mb-1"><strong>Compétence :</strong> {{ ac.competence }}</p>
+        <p class="text-muted"><strong>Ressource / SAE :</strong> {{ ac.ressource }}</p>
 
-                    {# --- Colonne preuve --- #}
-                    <div class="col-lg-5">
-                        <div class="card h-100">
-                            <div class="card-header">Preuve</div>
-                            <div class="card-body">
-                                <p class="mb-1"><strong>Type :</strong> {{ ac.preuve.type }}</p>
-                                <p class="mb-1"><strong>Titre :</strong> {{ ac.preuve.titre }}</p>
-                                <p class="mb-1"><strong>Date :</strong> {{ ac.preuve.date }}</p>
-                                <p class="mb-1"><strong>Contexte :</strong> {{ ac.preuve.contexte }}</p>
-                                <p><strong>Pourquoi cette preuve :</strong> {{ ac.preuve.description }}</p>
-
-                                {% if ac.preuve.image %}
-                                    <img src="{{ asset('images/preuves/' ~ ac.preuve.image) }}"
-                                         class="img-fluid rounded border mb-2" alt="Preuve {{ ac.code }}">
-                                {% endif %}
-
-                                {% if ac.preuve.lien %}
-                                    <p class="mb-0"><strong>Lien :</strong> {{ ac.preuve.lien }}</p>
-                                {% endif %}
-                            </div>
-                        </div>
-                    </div>
-
-                    {# --- Colonne analyse réflexive (Gibbs) --- #}
-                    <div class="col-lg-7">
-                        <div class="card h-100">
-                            <div class="card-header">Analyse réflexive (modèle de Gibbs)</div>
-                            <div class="card-body">
-                                {% for cle, titre in etapes %}
-                                    <h6 class="text-success mb-1">{{ titre }}</h6>
-                                    <p>{{ ac.gibbs[cle] }}</p>
-                                {% endfor %}
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-                <p class="mt-3 mb-1"><strong>Auto-évaluation :</strong> {{ ac.niveau }}/4</p>
-                <div class="progress" role="progressbar" aria-label="Auto-évaluation {{ ac.code }}">
-                    <div class="progress-bar" style="width: {{ ac.niveau * 25 }}%">{{ ac.niveau }}/4</div>
-                </div>
-
+        <div class="card mb-4">
+            <div class="card-header">Résumé de la preuve</div>
+            <div class="card-body">
+                <p class="mb-1"><strong>Type :</strong> {{ ac.preuve.type }}</p>
+                <p class="mb-1"><strong>Titre :</strong> {{ ac.preuve.titre }}</p>
+                <p class="mb-1"><strong>Date :</strong> {{ ac.preuve.date }}</p>
+                <p class="mb-1"><strong>Contexte :</strong> {{ ac.preuve.contexte }}</p>
+                <p class="mb-0"><strong>Résumé :</strong> {{ ac.preuve.description }}</p>
             </div>
         </div>
+
+        {% if ac.preuve.image %}
+            <figure class="mb-4">
+                <a href="{{ asset('images/preuves/' ~ ac.preuve.image) }}" target="_blank" rel="noopener">
+                    <img src="{{ asset('images/preuves/' ~ ac.preuve.image) }}"
+                         class="img-fluid rounded border shadow-sm" alt="Preuve {{ ac.code }}">
+                </a>
+                <figcaption class="text-muted small mt-2">
+                    {{ ac.preuve.titre }} (cliquer sur l'image pour l'agrandir)
+                </figcaption>
+            </figure>
+        {% else %}
+            <div class="alert alert-warning">La capture de cette preuve n'a pas encore été ajoutée.</div>
+        {% endif %}
+
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            {% if ac.preuve.fichier %}
+                <a href="{{ asset('preuves/' ~ ac.preuve.fichier) }}" class="btn btn-primary"
+                   target="_blank" rel="noopener">Ouvrir le document</a>
+                <a href="{{ asset('preuves/' ~ ac.preuve.fichier) }}" class="btn btn-outline-secondary"
+                   download>Télécharger</a>
+            {% endif %}
+            {% if ac.preuve.lien %}
+                <a href="{{ ac.preuve.lien }}" class="btn btn-outline-primary"
+                   target="_blank" rel="noopener">Lien externe</a>
+            {% endif %}
+            <a href="{{ path('app_portfolio') }}" class="btn btn-outline-secondary">Retour à l'E-Portfolio</a>
+        </div>
+
+    {% else %}
+        <div class="alert alert-danger">Cette preuve n'existe pas.</div>
+        <a href="{{ path('app_portfolio') }}" class="btn btn-outline-secondary">Retour à l'E-Portfolio</a>
+    {% endfor %}
+
+{% else %}
+
+    {# ===================== PAGE E-PORTFOLIO ===================== #}
+    <h1 class="mb-3">E-Portfolio de compétences</h1>
+    <p>
+        Mon portfolio de formation BUT1 R&amp;T : pour chaque apprentissage critique (AC), un résumé de la preuve,
+        une analyse réflexive selon le modèle de Gibbs et une auto-évaluation de 1 (débutant) à 4 (autonome).
+    </p>
+
+    {# ===== Tableau récapitulatif ===== #}
+    <div class="table-responsive mb-4">
+        <table class="table table-bordered align-middle bg-white">
+            <thead class="table-success">
+                <tr>
+                    <th>AC</th>
+                    <th>Intitulé</th>
+                    <th>Ressource / SAE</th>
+                    <th style="width: 12rem;">Niveau</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for ac in acs %}
+                <tr>
+                    <td><a href="#{{ ac.id }}" data-bs-toggle="collapse" data-bs-target="#{{ ac.id }}" class="fw-bold">{{ ac.code }}</a></td>
+                    <td>{{ ac.titre }}</td>
+                    <td>{{ ac.ressource }}</td>
+                    <td>
+                        <div class="progress" role="progressbar" aria-label="Niveau {{ ac.code }}">
+                            <div class="progress-bar" style="width: {{ ac.niveau * 25 }}%">{{ ac.niveau }}/4</div>
+                        </div>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
     </div>
-{% endfor %}
-</div>
+
+    {# ===== Détail de chaque AC ===== #}
+    <div class="accordion" id="portfolio">
+    {% for ac in acs %}
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button {{ loop.first ? '' : 'collapsed' }}" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#{{ ac.id }}">
+                    <span class="badge bg-primary me-2">{{ ac.code }}</span> {{ ac.titre }}
+                </button>
+            </h2>
+            <div id="{{ ac.id }}" class="accordion-collapse collapse {{ loop.first ? 'show' : '' }}" data-bs-parent="#portfolio">
+                <div class="accordion-body">
+
+                    <p class="text-muted mb-1"><strong>Compétence :</strong> {{ ac.competence }}</p>
+                    <p class="text-muted"><strong>Ressource / SAE :</strong> {{ ac.ressource }}</p>
+
+                    <div class="row g-4">
+
+                        {# --- Colonne preuve : résumé + lien vers la page de la preuve --- #}
+                        <div class="col-lg-5">
+                            <div class="card h-100 card-cliquable">
+                                <div class="card-header">
+                                    Preuve <small>(cliquer pour voir la preuve)</small>
+                                </div>
+                                <div class="card-body">
+                                    <p class="mb-1"><strong>Type :</strong> {{ ac.preuve.type }}</p>
+                                    <p class="mb-1"><strong>Titre :</strong> {{ ac.preuve.titre }}</p>
+                                    <p class="mb-1"><strong>Date :</strong> {{ ac.preuve.date }}</p>
+                                    <p class="mb-1"><strong>Contexte :</strong> {{ ac.preuve.contexte }}</p>
+                                    <p class="mb-3"><strong>Résumé :</strong> {{ ac.preuve.description }}</p>
+
+                                    <span class="btn btn-primary btn-sm">Voir la preuve →</span>
+
+                                    <a href="{{ path('app_portfolio_preuve', {id: ac.id}) }}" class="stretched-link"
+                                       aria-label="Voir la preuve {{ ac.code }}"></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# --- Colonne analyse réflexive (Gibbs) --- #}
+                        <div class="col-lg-7">
+                            <div class="card h-100">
+                                <div class="card-header">Analyse réflexive (modèle de Gibbs)</div>
+                                <div class="card-body">
+                                    {% for cle, titre in etapes %}
+                                        <h6 class="text-success mb-1">{{ titre }}</h6>
+                                        <p>{{ ac.gibbs[cle] }}</p>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <p class="mt-3 mb-1"><strong>Auto-évaluation :</strong> {{ ac.niveau }}/4</p>
+                    <div class="progress" role="progressbar" aria-label="Auto-évaluation {{ ac.code }}">
+                        <div class="progress-bar" style="width: {{ ac.niveau * 25 }}%">{{ ac.niveau }}/4</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+
+{% endif %}
+
 {% endblock %}

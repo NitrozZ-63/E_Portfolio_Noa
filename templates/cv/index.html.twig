@@ -2,11 +2,216 @@
 
 {% block title %}CV - VILLENEUVE NOA{% endblock %}
 
+{# ============================================================
+   REMPLIS UNIQUEMENT CE BLOC avec tes informations.
+   photo : mets le nom du fichier placé dans public/images/ (ex : "photo-cv.jpg").
+           Laisse "" tant que tu n'as pas de photo : des initiales s'affichent.
+   Pour ajouter une ligne, copie un bloc { ... } et sépare-les par une virgule.
+   ============================================================ #}
+{% set cv = {
+    prenom: "Noa",
+    nom: "VILLENEUVE",
+    poste: "( intitulé du poste visé, ex : Technicien réseaux et télécommunications en alternance )",
+    photo: "",
+    email: "( ton adresse e-mail )",
+    telephone: "( ton numéro de téléphone )",
+    ville: "( ta ville )",
+    github: "( ton lien GitHub, facultatif )",
+    profil: "( 2 à 3 phrases : qui tu es, ce que tu étudies, ce que tu recherches (alternance, stage) et tes points forts. )",
+
+    formations: [
+        {
+            periode: "2026 – en cours",
+            titre: "BUT Réseaux et Télécommunications (1re année)",
+            lieu: "IUT Jean Monnet, Roanne",
+            detail: "( parcours, projets marquants : VLAN, Linux, Symfony... )"
+        },
+        {
+            periode: "( 2026 )",
+            titre: "( Baccalauréat, série / spécialités )",
+            lieu: "( lycée, ville )",
+            detail: "( mention, options )"
+        }
+    ],
+
+    experiences: [
+        {
+            periode: "( mm/aaaa – mm/aaaa )",
+            poste: "( poste ou type d'expérience : stage, job d'été, bénévolat )",
+            lieu: "( entreprise ou association, ville )",
+            missions: [
+                "( mission ou réalisation 1 )",
+                "( mission ou réalisation 2 )"
+            ]
+        },
+        {
+            periode: "( mm/aaaa – mm/aaaa )",
+            poste: "( deuxième expérience )",
+            lieu: "( entreprise ou association, ville )",
+            missions: [
+                "( mission ou réalisation 1 )"
+            ]
+        }
+    ],
+
+    competences: [
+        { categorie: "Réseaux", liste: ["VLAN", "IPv6", "Packet Tracer", "Wireshark"] },
+        { categorie: "Systèmes", liste: ["Linux (Ubuntu)", "NFS / NIS", "Samba", "Docker"] },
+        { categorie: "Web et programmation", liste: ["Symfony", "Twig", "Bootstrap", "Git / GitHub", "Python"] }
+    ],
+
+    langues: [
+        { nom: "Français", niveau: "Langue maternelle" },
+        { nom: "Anglais", niveau: "( niveau, ex : B1 )" }
+    ],
+
+    loisirs: ["Football", "Tennis", "Pétanque"]
+} %}
+
+{% block stylesheets %}
+<style>
+    .cv-page {
+        background: #ffffff;
+        border-radius: 0.75rem;
+        overflow: hidden;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    }
+    .cv-side {
+        background: var(--vert);
+        color: #ffffff;
+    }
+    .cv-side h2 {
+        color: #ffffff;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        padding-bottom: 0.3rem;
+        margin-top: 1.5rem;
+    }
+    .cv-side a { color: #ffffff; word-break: break-all; }
+    .cv-photo {
+        width: 170px;
+        height: 170px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid #ffffff;
+    }
+    .cv-photo-vide {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--vert-fonce);
+        color: #ffffff;
+        font-size: 3rem;
+        font-weight: bold;
+    }
+    .cv-main h1 { color: var(--vert-fonce); margin-bottom: 0; }
+    .cv-poste { color: var(--vert); font-size: 1.15rem; }
+    .cv-main h2 {
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--vert-fonce);
+        border-bottom: 2px solid var(--vert-clair);
+        padding-bottom: 0.3rem;
+        margin-top: 1.8rem;
+    }
+    .cv-periode { color: #5f6b5f; font-size: 0.9rem; }
+
+    @media print {
+        nav.navbar, footer, .no-print { display: none !important; }
+        body { background: #ffffff !important; }
+        .cv-page { box-shadow: none; border-radius: 0; }
+        .cv-side {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .cv-photo-vide {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+    }
+</style>
+{% endblock %}
+
 {% block body %}
-<div class="p-4 mb-4 bg-primary text-white rounded-3">
-    <h1>VILLENEUVE NOA</h1>
-    <p class="lead mb-0">( intitulé du poste de tes rêves )</p>
+<div class="d-flex justify-content-between align-items-center mb-3 no-print">
+    <h1 class="h3 mb-0">Mon CV</h1>
+    <button type="button" class="btn btn-primary" onclick="window.print()">
+        Imprimer / enregistrer en PDF
+    </button>
 </div>
 
-{% include 'cv/_contenu.html.twig' %}
+<div class="cv-page row g-0">
+
+    {# ===== Colonne de gauche ===== #}
+    <aside class="col-md-4 cv-side p-4">
+
+        <div class="text-center mb-3">
+            {% if cv.photo %}
+                <img src="{{ asset('images/' ~ cv.photo) }}" class="cv-photo"
+                     alt="Photo de {{ cv.prenom }} {{ cv.nom }}">
+            {% else %}
+                <div class="cv-photo cv-photo-vide">{{ cv.prenom|first }}{{ cv.nom|first }}</div>
+            {% endif %}
+        </div>
+
+        <h2>Contact</h2>
+        <ul class="list-unstyled small mb-0">
+            <li class="mb-1">✉ {{ cv.email }}</li>
+            <li class="mb-1">☎ {{ cv.telephone }}</li>
+            <li class="mb-1">⌂ {{ cv.ville }}</li>
+            <li class="mb-1">⌥ {{ cv.github }}</li>
+        </ul>
+
+        <h2>Compétences</h2>
+        {% for groupe in cv.competences %}
+            <p class="fw-bold small mb-0">{{ groupe.categorie }}</p>
+            <p class="small">{{ groupe.liste|join(', ') }}</p>
+        {% endfor %}
+
+        <h2>Langues</h2>
+        <ul class="list-unstyled small mb-0">
+            {% for langue in cv.langues %}
+                <li><strong>{{ langue.nom }}</strong> : {{ langue.niveau }}</li>
+            {% endfor %}
+        </ul>
+
+        <h2>Loisirs</h2>
+        <p class="small mb-0">{{ cv.loisirs|join(' · ') }}</p>
+    </aside>
+
+    {# ===== Colonne principale ===== #}
+    <section class="col-md-8 cv-main p-4 p-lg-5">
+
+        <h1>{{ cv.prenom }} {{ cv.nom }}</h1>
+        <p class="cv-poste">{{ cv.poste }}</p>
+        <p>{{ cv.profil }}</p>
+
+        <h2>Formations</h2>
+        {% for f in cv.formations %}
+            <div class="mb-3">
+                <div class="cv-periode">{{ f.periode }}</div>
+                <div><strong>{{ f.titre }}</strong></div>
+                <div>{{ f.lieu }}</div>
+                <div class="small text-muted">{{ f.detail }}</div>
+            </div>
+        {% endfor %}
+
+        <h2>Expériences Professionnelles</h2>
+        {% for e in cv.experiences %}
+            <div class="mb-3">
+                <div class="cv-periode">{{ e.periode }}</div>
+                <div><strong>{{ e.poste }}</strong> – {{ e.lieu }}</div>
+                <ul class="mb-0">
+                    {% for mission in e.missions %}
+                        <li>{{ mission }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+
+    </section>
+</div>
 {% endblock %}

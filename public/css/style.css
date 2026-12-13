@@ -125,3 +125,13 @@ footer.bg-dark {
     color: #ffffff;
     background: linear-gradient(135deg, var(--vert-fonce), var(--vert));
 }
+.card-cliquable {
+    cursor: pointer;
+}
+
+.card-cliquable:hover {
+    border-color: var(--vert);
+    box-shadow: 0 6px 14px rgba(46, 125, 50, 0.35);
+}
+.card-cliquable { cursor: pointer; }
+.card-cliquable:hover { border-color: var(--vert); box-shadow: 0 6px 14px rgba(46, 125, 50, 0.35); }
